@@ -147,34 +147,11 @@ body {
 /* ✅ ONLY CHANGED PART */
 .portal-title {
   font-family: Georgia, "Times New Roman", serif;
-  background: rgb(145, 249, 178);
+  background: rgb(129, 235, 162);
+  font-size: clamp(1rem, 5vw, 4rem); /* fixed: 2.rem → 2rem, 30vw → realistic 5vw */
   text-align: center;
-  justify-content: center;
-  color: #1a1908;
+  color: #0b0202;
   font-weight: bold;
-  padding: 0px;
-  font-size: 40px; /* 📱 small devices */
-}
-
-/* Tablets */
-@media (min-width: 768px) {
-  .portal-title {
-    font-size: 1.4rem;
-  }
-}
-
-/* Desktop */
-@media (min-width: 992px) {
-  .portal-title {
-    font-size: 2rem;
-  }
-}
-
-/* Large Desktop */
-@media (min-width: 1200px) {
-  .portal-title {
-    font-size: 2.4rem;
-  }
 }
 
 /* ================= FOOTER ================= */
@@ -243,3 +220,4 @@ footer {
     display: none;
   }
 }
+
