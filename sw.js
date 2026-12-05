@@ -1,3 +1,4 @@
+
 const CACHE = 'acsmts-v2';
 const ASSETS = [
   './',
