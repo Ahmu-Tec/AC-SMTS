@@ -122,7 +122,8 @@
     font:inherit; font-size:.88rem; font-weight:700; cursor:pointer;
     padding:9px 16px; min-width:84px; border-radius:12px;
     border:2px solid var(--line); background:#fff; color:var(--g1);
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    white-space:normal; line-height:1.2; word-break:break-word; overflow:hidden;
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3;
     transition:background .15s, color .15s, border-color .15s;
   }
   .tabbtn:hover{background:var(--g3)}
@@ -343,7 +344,7 @@
 
 <div class="wm" aria-hidden="true"><img src="aw.png" alt=""></div>
 
-<footer class="site-foot">© Awolia Muslim Schools · Academic Portal</footer>
+<footer class="site-foot">© Awolia College · Academic Portal</footer>
 
 <!-- ================= TEMPORARILY CLOSED (white page, big red text) ================= -->
 <div id="closedScreen" role="alert" aria-live="polite">
@@ -360,10 +361,10 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxR-un67CRJsGNKHmimlN-R
 const DEFAULT_SECTIONS = ["Year-I", "Year-II", "Year-III", "Year-IV"];
 const CLOSED_MSG = "Temporarily Closed";   // must match CLOSED_MSG in Code.gs
 
-// red rule: a mark below HALF of the number in row 6 of its column is shown in red
+// red rule: a mark below HALF of the number in the weights row (row 8) of its column is shown in red
 const INCOMPLETE_REGEX = /incomplet/i;  // matches "Incomplete" (any case)
 const FIRST_MARK_COL = 5;               // columns A-E: code, password, email, roll no., name
-const FIRST_SUBJECT_COL = 8;            // courses start at column I (G4 = Instructor label, H4 = instructor name)
+const FIRST_SUBJECT_COL = 6;            // marks start at column G (index 6): G = Class Activity/Attendance ... N = Grade
 
 /* top tabs on a phone: 5 columns x 3 rows (4 columns on very small screens);
    more tabs than fit in 3 rows -> hamburger menu */
@@ -564,7 +565,7 @@ async function login() {
 /* =====================================================================
    RESULT RENDERING
    - top navigation: one tab per sheet that is ON in the INFO sheet
-   - below: ONLY the clicked tab (L4 title + courses table + summary + instructor)
+   - below: ONLY the clicked tab (L4 title + marks table + summary + instructor)
    ===================================================================== */
 const SUMMARY = [
   { key: "total",   label: "Total",   re: /total|sum|ድምር|ጠቅላላ/i },
@@ -597,11 +598,11 @@ function makeCell(raw, pct, kind) {
   if (isNumeric(raw)) { c.numeric = true; c.num = round2(raw); c.text = String(c.num); }
   else { c.text = String(raw).trim(); c.incomplete = INCOMPLETE_REGEX.test(c.text); }
   const max = pct !== null ? pct : 100;
-  c.red = kind !== "rank" && kind !== "status" && c.numeric && c.num < max / 2;   // below half of the row-6 value of this column
+  c.red = kind !== "rank" && kind !== "status" && c.numeric && c.num < max / 2;   // below half of the weights-row value of this column
   return c;
 }
 
-/* read one tab: subject cells by name + summary cells by type */
+/* read one tab: mark cells by name + summary cells (Total / Average / Rank / Status) by type */
 function readTab(t, start) {
   const H = t.allHeaders || [], P = t.percentages || [], R = t.studentData || [];
   const out = { subjects: {}, order: [], labels: {}, pcts: {}, summary: {} };
@@ -645,9 +646,9 @@ function tabHtml(t) {
 
   const title = t.title ? `<h2 class="subj-title">${escapeHtml(t.title)}</h2>` : "";
   const table = d.order.length
-    ? `<div class="tablewrap"><table class="rt"><thead><tr><th class="sub">Course Name</th><th>${escapeHtml(tabLabel(t.sheetName))}</th></tr></thead>
+    ? `<div class="tablewrap"><table class="rt">
          <tbody>${body}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ""}</table></div>`
-    : `<div class="noresult">No courses found in row 4 (from column I) of this tab.</div>`;
+    : `<div class="noresult">No marks found in row 7 (from column G) of this tab.</div>`;
   const instr = t.instructor
     ? `<div class="instr"><span>${escapeHtml(t.instructorLabel || "Instructor")}</span><b>${escapeHtml(t.instructor)}</b></div>`
     : "";
@@ -657,7 +658,7 @@ function tabHtml(t) {
 /* ---------- top navigation ---------- */
 function navHtml(tabs) {
   const btns = tabs.map((t, i) =>
-    `<button type="button" class="tabbtn" data-i="${i}" title="${escapeHtml(t.title || tabLabel(t.sheetName))}" onclick="selectTab(${i})">${escapeHtml(tabLabel(t.sheetName))}</button>`
+    `<button type="button" class="tabbtn" data-i="${i}" title="${escapeHtml(t.title || tabLabel(t.sheetName))}" onclick="selectTab(${i})">${escapeHtml(t.title || tabLabel(t.sheetName))}</button>`
   ).join("");
   return `<nav class="navwrap" id="navWrap" aria-label="Result tabs">
       <button type="button" class="hambtn" id="hamBtn" aria-expanded="false" onclick="toggleNav()">
@@ -689,7 +690,7 @@ function selectTab(i) {
   if (!tabs[i]) return;
   activeTab = i;
   document.querySelectorAll(".tabbtn").forEach(b => b.classList.toggle("active", Number(b.dataset.i) === i));
-  $("curTab").textContent = tabLabel(tabs[i].sheetName);
+  $("curTab").textContent = tabs[i].title || tabLabel(tabs[i].sheetName);
   $("tabBody").innerHTML = tabHtml(tabs[i]);
   const wrap = $("navWrap"); wrap.classList.remove("open"); $("hamBtn").setAttribute("aria-expanded", "false");
 }
