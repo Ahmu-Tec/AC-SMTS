@@ -247,7 +247,7 @@
   <!-- ================= LOGIN ================= -->
   <section class="panel" id="loginForm">
     <form id="loginFormEl" autocomplete="on">
-      <div class="field"><label for="loginSection">Year</label>
+      <div class="field"><label for="loginSection">Level</label>
         <select id="loginSection" class="secSel" required></select></div>
       <div class="field"><label for="username">Student ID</label>
         <input type="text" id="username" placeholder="Student ID" autocomplete="username" autocapitalize="off" required></div>
@@ -269,7 +269,7 @@
     <h2>Create New Password</h2>
     <p class="hint">Please provide your email address for password recovery purposes.</p>
     <form id="createFormEl">
-      <div class="field"><label for="createSection">Year</label>
+      <div class="field"><label for="createSection">Level</label>
         <select id="createSection" class="secSel" required></select></div>
       <div class="field"><label for="createUsername">Student ID</label>
         <input type="text" id="createUsername" placeholder="Student ID" autocapitalize="off" required></div>
@@ -294,9 +294,9 @@
     <h2>Reset Your Password</h2>
 
     <div id="resetStep1">
-      <div class="step">Select your year and enter your student ID to receive a reset code via email.</div>
+      <div class="step">Select your Level and enter your student ID to receive a reset code via email.</div>
       <form id="resetForm1">
-        <div class="field"><label for="resetSection">Year</label>
+        <div class="field"><label for="resetSection">Level</label>
           <select id="resetSection" class="secSel" required></select></div>
         <div class="field"><label for="resetUsername">Student ID</label>
           <input type="text" id="resetUsername" placeholder="Student ID" autocapitalize="off" required></div>
@@ -358,7 +358,7 @@
    the dropdown appear instantly; the list is refreshed from the server.
    ===================================================================== */
 const API_URL = "https://script.google.com/macros/s/AKfycbxR-un67CRJsGNKHmimlN-R8wHC4xoIMaboEqUz4Qr9Xlcut1xVKSoeSCu9av1egxXR3g/exec";
-const DEFAULT_SECTIONS = ["Year-I", "Year-II", "Year-III", "Year-IV"];
+const DEFAULT_SECTIONS = ["Level-I", "Level-III"];
 const CLOSED_MSG = "Temporarily Closed";   // must match CLOSED_MSG in Code.gs
 
 // red rule: a mark below HALF of the number in the weights row (row 8) of its column is shown in red
@@ -414,7 +414,7 @@ function fillSections(list) {
     const keep = sel.value;
     sel.innerHTML = "";
     const ph = document.createElement("option");
-    ph.value = ""; ph.textContent = "Select Year"; ph.disabled = true; ph.selected = true;
+    ph.value = ""; ph.textContent = "Select Level"; ph.disabled = true; ph.selected = true;
     sel.appendChild(ph);
     list.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; sel.appendChild(o); });
     if (keep && list.indexOf(keep) !== -1) sel.value = keep;
@@ -479,7 +479,7 @@ async function requestResetCode() {
   const section = $("resetSection").value;
   const username = $("resetUsername").value.trim();
   setError("resetStep1Error");
-  if (!section) return setError("resetStep1Error", "Please select your Year.");
+  if (!section) return setError("resetStep1Error", "Please select your Level.");
   if (!username) return setError("resetStep1Error", "Please enter your Student ID.");
   busy("resetBtn1", "resetStep1Loading", true);
   try {
@@ -528,7 +528,7 @@ async function createNewPassword() {
   const confirm = $("confirmPassword").value;
   setError("createError");
 
-  if (!section) return setError("createError", "Please select your Year.");
+  if (!section) return setError("createError", "Please select your Level.");
   if (!username || !email || !password || !confirm) return setError("createError", "Please fill in all fields.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError("createError", "Please enter a valid email address.");
   if (password !== confirm) return setError("createError", "Passwords do not match!");
@@ -549,7 +549,7 @@ async function login() {
   const username = $("username").value.trim();
   const password = $("password").value;
   setError("loginError");
-  if (!section) return setError("loginError", "Please select your Year.");
+  if (!section) return setError("loginError", "Please select your Level.");
   if (!username || !password) return setError("loginError", "Please enter Student ID and Password.");
   busy("loginBtn", "loginLoading", true);
   try {
