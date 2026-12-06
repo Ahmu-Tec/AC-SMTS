@@ -249,8 +249,8 @@
     <form id="loginFormEl" autocomplete="on">
       <div class="field"><label for="loginSection">Year</label>
         <select id="loginSection" class="secSel" required></select></div>
-      <div class="field"><label for="username">Student Code</label>
-        <input type="text" id="username" placeholder="Student Code" autocomplete="username" autocapitalize="off" required></div>
+      <div class="field"><label for="username">Student ID</label>
+        <input type="text" id="username" placeholder="Student ID" autocomplete="username" autocapitalize="off" required></div>
       <div class="field"><label for="password">Password</label>
         <div class="pwd"><input type="password" id="password" placeholder="Password" autocomplete="current-password" required>
         <button type="button" class="eye" aria-label="Show or hide password" data-target="password">👁️</button></div></div>
@@ -271,8 +271,8 @@
     <form id="createFormEl">
       <div class="field"><label for="createSection">Year</label>
         <select id="createSection" class="secSel" required></select></div>
-      <div class="field"><label for="createUsername">Student Code</label>
-        <input type="text" id="createUsername" placeholder="Student Code" autocapitalize="off" required></div>
+      <div class="field"><label for="createUsername">Student ID</label>
+        <input type="text" id="createUsername" placeholder="Student ID" autocapitalize="off" required></div>
       <div class="field"><label for="createEmail">Email</label>
         <input type="email" id="createEmail" placeholder="Email Address (Required for recovery)" required></div>
       <div class="field"><label for="createPassword">New Password</label>
@@ -294,12 +294,12 @@
     <h2>Reset Your Password</h2>
 
     <div id="resetStep1">
-      <div class="step">Select your year and enter your student code to receive a reset code via email.</div>
+      <div class="step">Select your year and enter your student ID to receive a reset code via email.</div>
       <form id="resetForm1">
         <div class="field"><label for="resetSection">Year</label>
           <select id="resetSection" class="secSel" required></select></div>
-        <div class="field"><label for="resetUsername">Student Code</label>
-          <input type="text" id="resetUsername" placeholder="Student Code" autocapitalize="off" required></div>
+        <div class="field"><label for="resetUsername">Student ID</label>
+          <input type="text" id="resetUsername" placeholder="Student ID" autocapitalize="off" required></div>
         <button type="submit" class="btn primary" id="resetBtn1">Send Reset Code</button>
       </form>
       <div class="loading" id="resetStep1Loading"><span class="spinner"></span>Sending reset code...</div>
@@ -357,7 +357,7 @@
    Sections are defined in Code.gs (SECTIONS). DEFAULT_SECTIONS only makes
    the dropdown appear instantly; the list is refreshed from the server.
    ===================================================================== */
-const API_URL = "https://script.google.com/macros/s/AKfycbzKsM_02d5k80upDiUvct7iEv6abeaE69hAxz8wdULOdQqqfTww-X6PzBUFVTTbqWhAWQ/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxR-un67CRJsGNKHmimlN-R8wHC4xoIMaboEqUz4Qr9Xlcut1xVKSoeSCu9av1egxXR3g/exec";
 const DEFAULT_SECTIONS = ["Year-I", "Year-II", "Year-III", "Year-IV"];
 const CLOSED_MSG = "Temporarily Closed";   // must match CLOSED_MSG in Code.gs
 
@@ -480,7 +480,7 @@ async function requestResetCode() {
   const username = $("resetUsername").value.trim();
   setError("resetStep1Error");
   if (!section) return setError("resetStep1Error", "Please select your Year.");
-  if (!username) return setError("resetStep1Error", "Please enter your Student Code.");
+  if (!username) return setError("resetStep1Error", "Please enter your Student ID.");
   busy("resetBtn1", "resetStep1Loading", true);
   try {
     const r = await api("initReset", { section, username });
@@ -550,7 +550,7 @@ async function login() {
   const password = $("password").value;
   setError("loginError");
   if (!section) return setError("loginError", "Please select your Year.");
-  if (!username || !password) return setError("loginError", "Please enter Student Code and Password.");
+  if (!username || !password) return setError("loginError", "Please enter Student ID and Password.");
   busy("loginBtn", "loginLoading", true);
   try {
     const result = await api("login", { section, username, password });
