@@ -390,7 +390,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-eye]').forEach(b => { const i = b.parentNode.querySelector('input'); b.textContent = i.type === 'password' ? t('show') : t('hide'); });
   document.querySelectorAll('[data-lang-switch]').forEach(w => {
-    w.innerHTML = [['en','EN'],['am','አማ'],['ar','عربي']].map(([k,l]) => `<button type="button" data-l="${k}" aria-pressed="${LANG===k}">${l}</button>`).join('');
+    w.innerHTML = [['en','EN'],['am',''],['ar','']].map(([k,l]) => `<button type="button" data-l="${k}" aria-pressed="${LANG===k}">${l}</button>`).join('');
     w.classList.toggle('dark', !!w.closest('#vPortal'));
   });
   if (ME) { fillPrograms(); fillViews(); renderResult(); $('whoName').textContent = ME.name; }
