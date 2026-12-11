@@ -24,6 +24,7 @@ button,input,select{font:inherit;color:inherit}
 .arf{font-family:'Noto Naskh Arabic','Traditional Arabic','Times New Roman',serif;direction:rtl}
 
 /* ---------- language switch ---------- */
+.lang{display:none!important}
 .lang{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;gap:2px}
 .lang button{border:0;background:transparent;color:inherit;padding:5px 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;opacity:.85}
 .lang button[aria-pressed=true]{background:#fff;color:var(--green-d);opacity:1}
@@ -379,7 +380,8 @@ const AM_ERR = [
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store = { get(k){ try{return sessionStorage.getItem(k)||'';}catch(e){return '';} }, set(k,v){ try{sessionStorage.setItem(k,v);}catch(e){} }, del(k){ try{sessionStorage.removeItem(k);}catch(e){} } };
-let LANG = 'en'; try { const l = localStorage.getItem('st_lang'); if (T[l]) LANG = l; } catch (e) {}
+
+  let LANG = 'en'; // try { const l = localStorage.getItem('st_lang'); if (T[l]) LANG = l; } catch (e) {}
 const t = k => (T[LANG] && T[LANG][k]) || T.en[k] || k;
 const ROM = ['I','II','III','IV','V','VI','VII','VIII'];
 
